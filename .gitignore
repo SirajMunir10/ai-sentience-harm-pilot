@@ -1,0 +1,28 @@
+# Secrets (BRIEF 7) -- never commit tokens
+.env
+.env.*
+*.token
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Notebooks: checkpoints (clear outputs before committing)
+.ipynb_checkpoints/
+
+# Local / generated artefacts that are not study data
+data/mock/
+results/mock/
+data/cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

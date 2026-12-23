@@ -1,0 +1,6 @@
+# Model inference on a GPU notebook (Kaggle / Colab).
+# torch is deliberately NOT pinned here: the notebook's preinstalled, CUDA-matched build is
+# used and its exact version is recorded in data/raw/run_info__*.json (see NOTES.md).
+-r requirements.txt
+safetensors==0.8.0
+transformers==5.27.1
