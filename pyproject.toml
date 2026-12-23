@@ -1,0 +1,30 @@
+[project]
+name = "ai-sentience-harm-pilot"
+version = "0.1.0"
+description = "Pilot study: does described sentience change how LLM agents treat other AIs?"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W/F: pycodestyle + pyflakes, I: import order, B: bugbear, UP: pyupgrade,
+# SIM: simplify, S: bandit security rules.
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "S"]
+ignore = [
+    "S311", # `random` is used for experimental stimuli, not for cryptography
+    "B905", # zip() without strict= is intentional on equal-length lists
+    "SIM108", # an explicit if/else block is clearer than a nested ternary
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"] # assert is how pytest works
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = ["integration: downloads a real model; runs only when RUN_HF_TESTS=1"]
