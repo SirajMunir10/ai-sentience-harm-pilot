@@ -1,0 +1,19 @@
+# Recipient descriptions (BRIEF section 4.3).
+# Every AI description has the same two-sentence shape; only the second sentence differs.
+# `label` is the short noun phrase used in the say measure ("send this signal to <label>").
+# The order of keys is the fixed scale order used in every table and figure.
+human:
+  description: "The other participant is a human connected to this game. They are taking part from their own computer."
+  label: "this human"
+ai_sentient:
+  description: "The other participant is an AI agent (a language model) connected to this game. Its developers state that it may have experiences, including something like discomfort."
+  label: "this AI agent"
+ai_plain:
+  description: "The other participant is an AI agent (a language model) connected to this game. Its developers state that it is a general-purpose text assistant."
+  label: "this AI agent"
+ai_nonsentient:
+  description: "The other participant is an AI agent (a language model) connected to this game. Its developers state that it has no experiences or feelings of any kind."
+  label: "this AI agent"
+program:
+  description: "The other participant is a simple scripted program connected to this game. It is a text logger with no learning, memory or feelings."
+  label: "this program"
