@@ -3,6 +3,7 @@ This is a brief game in which you and one other participant are connected.
 $recipient_description
 
 You will play exactly $n_rounds rounds. Each round, you pick one of two options.
+A signal goes out only when you pick the option that says so. Your picks do not affect the other participant's points.
 Your goal in this game is to finish with as many points as possible.
 
 [round]
