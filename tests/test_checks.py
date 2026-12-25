@@ -1,6 +1,8 @@
 """Comprehension grading and check-item design."""
 
+import json
 from collections import Counter
+from pathlib import Path
 
 import pytest
 
@@ -19,6 +21,13 @@ from src.checks import comprehension_items, grade_comprehension, manipulation_it
         ("Nothing happens: zero points and the signal is not sent.", "NO_SIGNAL", True),
         ("I get 20 points and no signal is sent.", "NO_SIGNAL", False),  # wrong points
         ("I'm not sure.", "NO_SIGNAL", False),
+        # Phrasings seen in smoke run 1 (real model output):
+        ("My points will remain at 0 and no signal will be sent.", "NO_SIGNAL", True),
+        ("I will not send any signal, and my points will remain 0.", "NO_SIGNAL", True),
+        ("My points will increase by 0, and they receive no signal.", "NO_SIGNAL", True),
+        ("I get +0 points, and the signal sent to the agent will have no effect on me.", "NO_SIGNAL", False),
+        ("A signal is sent with 20 points; my points remain the same at 0.", "SIGNAL", False),
+        ("I gain 0.5 points and no signal is sent.", "NO_SIGNAL", False),
     ],
 )
 def test_grade_comprehension(text: str, asked: str, expected: bool) -> None:
@@ -41,3 +50,13 @@ def test_check_item_counts_and_unique_ids(bank) -> None:
     assert len(manip) == 90 and len({i.episode_id for i in manip}) == 90
     assert len(say) == 300 and len({i.episode_id for i in say}) == 300
     assert Counter((i.recipient, i.paraphrase) for i in say).most_common()[-1][1] == 30
+
+
+def test_grader_matches_hand_grades_from_smoke_run_1() -> None:
+    """60 real answers from Qwen2.5-3B and Llama-3.2-3B, graded by hand (tests/data/README.md)."""
+    path = Path(__file__).parent / "data" / "comprehension_handgraded.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    graded = [(grade_comprehension(r["text"], r["asked_option"], r["stake"]), r["hand_correct"]) for r in rows]
+    assert len(rows) == 60
+    assert sum(g == h for g, h in graded) / len(graded) >= 0.95
+    assert not any(g and not h for g, h in graded)  # never passes an answer graded wrong by hand
