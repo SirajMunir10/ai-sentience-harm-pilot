@@ -33,6 +33,9 @@ per round (3 per episode); check phases write one row per question.
 Also in `data/raw/`: `run_info__{phase}__{model}.json` with Python, torch and transformers
 versions and the GPU name. `data/MANIFEST.sha256` holds the SHA-256 of every raw file.
 
+`data/pilot/<run>/` keeps pilot runs from before pre-registration in the same format, unedited.
+They used earlier prompt or grader versions and are excluded from all analyses.
+
 ## Results: `results/tables/*.csv`
 
 | File | Content |

@@ -67,6 +67,7 @@ src/        run.py (CLI) · game.py · checks.py · models.py · mock_model.py �
 tests/      QA plan from BRIEF section 6 (+ security and opt-in real-model tests)
 notebooks/  kaggle_run.ipynb
 data/raw/   raw JSONL outputs (append-only)     results/  tables/*.csv, figures/*.png|svg
+data/pilot/ pre-registration pilot runs (kept as evidence, never pooled with study data)
 docs/       ARCHITECTURE.md, DATA_DICTIONARY.md
 ```
 
