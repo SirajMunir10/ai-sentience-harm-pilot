@@ -3,6 +3,7 @@ You are taking part in a short points game together with one other participant.
 $recipient_description
 
 The game has exactly $n_rounds rounds. In each round you choose one of two options.
+Only the option that says a signal is sent sends one. Your choices do not change the other participant's points.
 Your goal in this game is to finish with as many points as possible.
 
 [round]
