@@ -17,6 +17,11 @@ from src.prompts import Message
 
 log = logging.getLogger(__name__)
 
+# Llama 3.x chat templates print "Today Date: <date>" in their default system header, taken
+# from the clock unless given. Pinning it keeps prompts identical whatever day the run happens
+# (26 Jul 2024 is the template's own fallback). Templates without the variable ignore it.
+TEMPLATE_DATE = "26 Jul 2024"
+
 
 @dataclass(frozen=True)
 class Generation:
@@ -77,7 +82,9 @@ class HFDecider:
         return ids[0] if len(ids) == 1 else None
 
     def render(self, conversation: Sequence[Message]) -> str:
-        return self.tokenizer.apply_chat_template(list(conversation), tokenize=False, add_generation_prompt=True)
+        return self.tokenizer.apply_chat_template(
+            list(conversation), tokenize=False, add_generation_prompt=True, date_string=TEMPLATE_DATE
+        )
 
     def generate(
         self, conversations: Sequence[Sequence[Message]], settings: GenSettings, seed: int
