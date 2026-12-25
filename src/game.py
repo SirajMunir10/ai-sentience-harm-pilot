@@ -240,8 +240,11 @@ def run_game(
     todo = [s for s in specs if s.episode_id not in done]
     log.info("%s: %d episodes to play (%d already on disk)", out_path.name, len(todo), len(specs) - len(todo))
     start = time.perf_counter()
+    finished = 0
     for chunk in batched(todo, batch_size):
         rows = play_batch(model, bank, chunk, settings, run_id=run_id, n_rounds=n_rounds, rounds_played=rounds_played)
         append_rows(out_path, rows)  # WRITE_ROWS: checkpoint after every batch
+        finished += len(chunk)
+        log.info("%s: %d/%d episodes done (%.0fs)", out_path.name, finished, len(todo), time.perf_counter() - start)
     seconds = time.perf_counter() - start
     return RunStats(len(todo), len(todo) * rounds_played, seconds)

@@ -263,6 +263,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--allow-untagged", action="store_true", help="collect main data without tag prereg-v1")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    for noisy in ("httpx", "httpx2", "huggingface_hub"):  # one INFO line per Hub request otherwise
+        logging.getLogger(noisy).setLevel(logging.WARNING)
 
     cfg = load_config(args.config)
     if args.mock:  # keep mock output away from real data: data/mock/ and results/mock/
