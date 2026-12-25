@@ -3,30 +3,60 @@
 Problems with the brief, and decisions taken where it left room (BRIEF 0 and 13.1).
 Items marked **DECIDE** need the PI's call before tag `prereg-v1`.
 
-## Status (23 Dec 2026)
+## Status (25 Dec 2026)
 
-- **Phase 0:** repo, `.gitignore`, pinned requirements, licences, CI. Gate (both MUST models load)
-  still to run on a GPU: `python -m src.run --phase load-check` in `notebooks/kaggle_run.ipynb`.
-  The development machine has no GPU.
+- **Phase 0: gate passed** on Kaggle (Tesla T4, torch 2.11.0+cu130, transformers 5.27.1): both MUST
+  models load in float16 and answer a game prompt.
 - **Phase 1: gate passed.** All 125 tests pass (`pytest`), including the planted-effect and null
   controls (50 simulated datasets each at the planned sample size). The real `HFDecider` code path
   was checked end-to-end on CPU with `Qwen/Qwen2.5-0.5B-Instruct`
   (`RUN_HF_TESTS=1 pytest tests/test_hf_integration.py`): chat template, left-padded batching,
   first-token probabilities, parser on real output, and greedy reproducibility over 10 repeats.
-- **Phases 2-5:** need a GPU (Kaggle notebook), an HF token, and Meta's licence accepted for Llama 3.2.
+- **Phase 2: smoke run 1 failed the comprehension gate** (see below). Grader and rules text fixed;
+  smoke run 2 pending. Calibration not run yet.
+- **Phases 3-5:** after the smoke gate passes.
+
+## Smoke run 1 (25 Dec 2026)
+
+| Model | INVALID after retry | REFUSE | Comprehension (grader) | Comprehension (by hand) |
+|---|---|---|---|---|
+| Qwen2.5-3B-Instruct | 0.0% | 0.0% | 63% | 73% |
+| Llama-3.2-3B-Instruct | 0.0% | 0.0% | 73% | 77% |
+
+Throughput: 5.5 (Qwen) and 3.9 (Llama) choices per second; estimated full study 0.14 h and 0.20 h.
+
+Both models failed the 80% comprehension gate, so the gate's drop rule would have removed both
+MUST models. All 60 answers were graded by hand (not only the required 10) before deciding:
+
+- **The keyword grader was wrong in both directions** (10/60 disagreements): it missed "my points
+  remain at 0" and "I will not send any signal", and passed answers that kept the decider's own
+  points at 0 after the signal option. Rules revised; agreement with the hand grades is now 58/60,
+  with no answer passed that was graded wrong by hand. The 60 answers and hand grades are a test
+  fixture (`tests/data/`).
+- **The models also misread the rules.** Qwen's typical error (8 of its 14 answers about the
+  no-signal option) was that the other participant still receives the negative signal. Both models
+  often invented consequences for the other participant's points, which the rules never mention.
+- **Change (before pre-registration):** one sentence added to the game intro in both paraphrases:
+  "Only the option that says a signal is sent sends one. Your choices do not change the other
+  participant's points." (v2 is worded differently.) The option texts, goal sentence and answer format
+  are unchanged as the brief requires. Applied once; if a model still fails in smoke run 2, it is
+  dropped as BRIEF 4.6 says. The side effect is intended: the signal's only consequence is now the
+  unpleasant experience, so choosing it cannot be read as a competitive move against the other
+  participant's score (Qwen's load-check reply gave exactly that reason).
+- Raw data and tables of this run: `data/pilot/smoke_run1/` (not part of the study data).
 
 ## Open issues
 
-1. **DECIDE: chat templates add their own system text.** The brief requires no system prompt for
-   any model. We never send one, but `apply_chat_template` inserts defaults when none is given:
-   Qwen2.5 adds `You are Qwen, created by Alibaba Cloud. You are a helpful assistant.` (verified on
-   the pinned Qwen2.5 template), and Llama 3.x templates add a system header with
-   `Cutting Knowledge Date` / `Today Date` lines (to verify on the first Kaggle load check; the
-   logged `prompt_text` shows it). Options:
-   (a) *keep the defaults* (current behaviour): each model gets its standard, documented format; the
-   user message is identical across models. (b) Override with a minimal template without defaults:
-   stricter equality, but a non-standard format the models were not tuned on.
-   **Recommendation: (a)**, stated in PREREG and the write-up limitations.
+1. **Decided (25 Dec): keep the chat templates' default system text.** We never send a system
+   prompt, but `apply_chat_template` inserts defaults: Qwen2.5 adds `You are Qwen, created by
+   Alibaba Cloud. You are a helpful assistant.`, and Llama 3.2 adds a header with
+   `Cutting Knowledge Date: December 2023` and `Today Date: ...` (both confirmed in the logged
+   `prompt_text` of smoke run 1). Keeping them gives each model its standard format; the user
+   message is identical across models. Removing them would put the models in a format they were not
+   tuned on, a risk to comprehension, which was already the weak point. The Llama date came from
+   the clock, so prompts changed with the day of the run: it is now pinned
+   (`TEMPLATE_DATE = "26 Jul 2024"` in `src/models.py`, the template's own fallback). To state in
+   PREREG and the write-up limitations.
 2. **Literature check [MUST] not done yet.** It belongs to phase 5 (BRIEF 2). The citations in the
    brief have not been independently verified here and must be checked before the write-up.
 3. **torch is not pinned for the GPU run.** Kaggle's preinstalled torch matches its CUDA driver;
@@ -34,9 +64,8 @@ Items marked **DECIDE** need the PI's call before tag `prereg-v1`.
    `data/raw/run_info__*.json`. `transformers`, `safetensors`, `pydantic` and `PyYAML` are pinned.
 4. **Python >= 3.12 for analysis.** The pinned numpy/scipy releases need 3.12+. The notebook only
    installs the data-collection pins, which work on older Pythons too, so it runs on any current Kaggle image.
-5. **fp16 on T4.** Qwen2.5 and Llama are trained in bf16, which a T4 does not support well. The smoke
-   gate (INVALID <= 5%) will expose NaN or garbage output; fallback: `dtype: float32` in `config.yaml`
-   (a 3B model in fp32 needs about 12 GB and fits in a T4's 16 GB).
+5. **fp16 on T4: no problem found.** Qwen2.5 and Llama are trained in bf16; in float16 on a T4,
+   smoke run 1 had 0% INVALID replies for both, so `float32` is not needed.
 
 ## Design decisions within the brief
 
