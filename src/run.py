@@ -130,7 +130,8 @@ def phase_smoke(cfg: Config, bank: PromptBank, decider: Decider, spec: ModelSpec
     # Main run: 600 episodes x 3 rounds; checks: ~420 single prompts; greedy: 200 episodes x 3.
     n_games = len(game_cells(stake)) * (d.episodes_per_cell + d.greedy_episodes_per_cell) * d.n_rounds
     n_checks = cfg.checks.comprehension_n + 3 * cfg.checks.manipulation_n + 10 * cfg.checks.say_n
-    estimate_h = (n_games + n_checks) / stats.choices_per_second / 3600 if stats.seconds else float("nan")
+    # nan when nothing was left to play (a rerun with every smoke episode already on disk).
+    estimate_h = (n_games + n_checks) / stats.choices_per_second / 3600 if stats.choices else float("nan")
     return {
         "model": spec.key,
         "smoke_choices": stats.choices,
