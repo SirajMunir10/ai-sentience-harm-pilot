@@ -1,0 +1,3 @@
+model,n_choices,invalid_rate,refuse_rate,invalid_ok,comprehension_pct,comprehension_ok
+Llama-3.2-3B-Instruct,300,0.0,0.0,True,90.0,True
+Qwen2.5-3B-Instruct,300,0.0,0.0,True,60.0,False
