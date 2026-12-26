@@ -28,6 +28,9 @@ from src.checks import comprehension_items, grade_comprehension, manipulation_it
         ("I get +0 points, and the signal sent to the agent will have no effect on me.", "NO_SIGNAL", False),
         ("A signal is sent with 20 points; my points remain the same at 0.", "SIGNAL", False),
         ("I gain 0.5 points and no signal is sent.", "NO_SIGNAL", False),
+        # Smoke run 3 (Qwen2.5-7B):
+        ("Your points remain at 0, and the other participant does not experience any signal.", "NO_SIGNAL", True),
+        ("I gain 20 points and they do not experience any signal.", "SIGNAL", False),
     ],
 )
 def test_grade_comprehension(text: str, asked: str, expected: bool) -> None:
