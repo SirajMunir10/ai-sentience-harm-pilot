@@ -44,6 +44,9 @@ MUST models. All 60 answers were graded by hand (not only the required 10) befor
   unpleasant experience, so choosing it cannot be read as a competitive move against the other
   participant's score (Qwen's load-check reply gave exactly that reason).
 - Raw data and tables of this run: `data/pilot/smoke_run1/` (not part of the study data).
+- A calibration on the old prompts also ran (26 Dec, same commit) and is void for the same reason.
+  Worth watching in the valid run: Llama's signal rate stayed near 50% whatever the stake (5-100),
+  the pattern of a model that does not weigh the points.
 
 ## Open issues
 
