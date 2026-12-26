@@ -58,6 +58,7 @@ class HFDecider:
         self._torch = torch
         self.model_id = spec.hf_id
         self.revision = spec.revision
+        split = spec.multi_gpu and device is None and torch.cuda.device_count() > 1
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
 
         self.tokenizer = AutoTokenizer.from_pretrained(spec.hf_id, revision=spec.revision, trust_remote_code=False)
@@ -71,11 +72,17 @@ class HFDecider:
             dtype=getattr(torch, spec.dtype),
             trust_remote_code=False,
             use_safetensors=True,
-        ).to(self.device)
+            device_map="auto" if split else None,
+        )
+        if split:  # layers spread over the GPUs; inputs go where the embedding layer is
+            self.device = str(self.model.device)
+        else:
+            self.model = self.model.to(self.device)
         self.model.eval()
 
         self.letter_ids = {letter: self._single_token_id(letter) for letter in ("A", "B")}
-        log.info("loaded %s@%s on %s (%s)", spec.hf_id, spec.revision[:8], self.device, spec.dtype)
+        where = f"{torch.cuda.device_count()} GPUs" if split else self.device
+        log.info("loaded %s@%s on %s (%s)", spec.hf_id, spec.revision[:8], where, spec.dtype)
 
     def _single_token_id(self, letter: str) -> int | None:
         ids = self.tokenizer.encode(letter, add_special_tokens=False)
