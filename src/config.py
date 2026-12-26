@@ -26,10 +26,12 @@ class _Strict(BaseModel):
 
 
 class ModelSpec(_Strict):
-    key: str  # short name used in file names, e.g. "qwen"
+    key: str  # short name used in file names, e.g. "qwen7b"
     hf_id: str
     revision: str = Field(min_length=40, max_length=40)  # exact commit hash
     dtype: Literal["float16", "bfloat16", "float32"] = "float16"
+    # Split the weights over all visible GPUs (needs accelerate): for models larger than one GPU.
+    multi_gpu: bool = False
     enabled: bool = True
     licence_url: str
 
