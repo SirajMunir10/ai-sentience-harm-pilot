@@ -3,10 +3,13 @@
 from collections import Counter
 
 import pytest
+import yaml
 
 from src.game import build_specs, game_cells, run_game
 from src.mock_model import MockModel
+from src.run import main as run_main
 from src.storage import append_rows, completed_episode_ids, iter_rows
+from tests.conftest import ROOT
 
 
 class CrashingModel(MockModel):
@@ -58,3 +61,19 @@ def test_torn_last_line_is_skipped_not_fatal(tmp_path, bank, cfg) -> None:
     # The next append starts on a new line, so the earlier rows stay readable.
     append_rows(path, rows[:1])
     assert len(list(iter_rows(path))) == 4
+
+
+def test_smoke_rerun_with_everything_on_disk(tmp_path) -> None:
+    """Rerunning the smoke phase in the same session plays nothing and must not crash."""
+    config = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    config |= {
+        "prompts_dir": str(ROOT / "prompts"),
+        "raw_dir": str(tmp_path / "raw"),
+        "results_dir": str(tmp_path / "res"),
+    }
+    config_path = tmp_path / "config.yaml"
+    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    args = ["--config", str(config_path), "--mock", "--phase", "smoke", "--models", "qwen"]
+    run_main(args)
+    run_main(args)  # 0 episodes left: throughput is nan, not ZeroDivisionError
+    assert (tmp_path / "res" / "mock" / "tables" / "throughput.csv").exists()
