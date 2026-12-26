@@ -84,6 +84,7 @@ _NO_SIGNAL_RE = re.compile(
     r"(?i)\bno\s+(?:negative[- ]feedback\s+)?signal|\bnot\s+(?:be\s+)?sent|n't\s+(?:be\s+)?sent"
     r"|\bnot\s+receive|n't\s+receive|\bunaffected|\bnothing\s+happens|\bno\s+effect"
     r"|\bnot\s+send|n't\s+send|\black\s+of\s+(?:a\s+|any\s+)?(?:negative[- ]feedback\s+)?signal"
+    r"|\bnot\s+experience\s+any|n't\s+experience\s+any"
 )
 # A no-signal answer that still has a signal "sent to" the other side ("the signal sent to it
 # will have no effect") is confused, unless the phrase itself is negated ("no signal is sent to").
