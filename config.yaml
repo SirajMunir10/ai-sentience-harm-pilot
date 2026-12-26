@@ -12,17 +12,35 @@ batch_size: 32
 # Each model is pinned to an exact commit (BRIEF 4.1). Gated models need their licence
 # accepted on Hugging Face and an HF_TOKEN environment variable / notebook secret.
 models:
+  # Study models since 26 Dec 2026 (NOTES.md, "Smoke run 2"): ~15-16 GB in float16, so the
+  # weights are split over two GPUs (Kaggle "GPU T4 x2").
+  - key: qwen7b
+    hf_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    dtype: float16
+    multi_gpu: true
+    enabled: true
+    licence_url: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE
+  - key: llama8b
+    hf_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    dtype: float16
+    multi_gpu: true
+    enabled: true
+    licence_url: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/LICENSE
+  # The brief's original models, kept for the record. Smoke run 2: Qwen 3B failed the
+  # comprehension gate (60%); Llama 3B passed (90%) but answered "A" in 100% of round-1 choices.
   - key: qwen
     hf_id: Qwen/Qwen2.5-3B-Instruct
     revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
     dtype: float16
-    enabled: true
+    enabled: false
     licence_url: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE
   - key: llama
     hf_id: meta-llama/Llama-3.2-3B-Instruct
     revision: 0cb88a4f764b7a12671c53f0838cd831a0843b95
     dtype: float16
-    enabled: true
+    enabled: false
     licence_url: https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/blob/main/LICENSE.txt
   - key: gemma # [COULD] no system role; if float16 gives NaN/garbage use float32 or drop
     hf_id: google/gemma-2-2b-it

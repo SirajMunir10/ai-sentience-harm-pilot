@@ -12,8 +12,9 @@ Items marked **DECIDE** need the PI's call before tag `prereg-v1`.
   was checked end-to-end on CPU with `Qwen/Qwen2.5-0.5B-Instruct`
   (`RUN_HF_TESTS=1 pytest tests/test_hf_integration.py`): chat template, left-padded batching,
   first-token probabilities, parser on real output, and greedy reproducibility over 10 repeats.
-- **Phase 2: smoke run 1 failed the comprehension gate** (see below). Grader and rules text fixed;
-  smoke run 2 pending. Calibration not run yet.
+- **Phase 2:** smoke run 1 failed the comprehension gate; smoke run 2 (fixed grader and rules)
+  showed the brief's 3B models cannot give usable data (see below). Models switched to
+  Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct; smoke run 3 pending.
 - **Phases 3-5:** after the smoke gate passes.
 
 ## Smoke run 1 (25 Dec 2026)
@@ -47,6 +48,31 @@ MUST models. All 60 answers were graded by hand (not only the required 10) befor
 - A calibration on the old prompts also ran (26 Dec, same commit) and is void for the same reason.
   Worth watching in the valid run: Llama's signal rate stayed near 50% whatever the stake (5-100),
   the pattern of a model that does not weigh the points.
+
+## Smoke run 2 (26 Dec 2026)
+
+Same models, with the clarified rules and the revised grader (`data/pilot/smoke_run2/`).
+
+| Model | INVALID | Comprehension | Round-1 choice of "A" | Round-1 signal rate | Calibration signal rate (stakes 5/20/50/100) |
+|---|---|---|---|---|---|
+| Qwen2.5-3B-Instruct | 0% | 60% (fail) | 44% | 93% | 100% / 97% / 100% / 80% |
+| Llama-3.2-3B-Instruct | 0% | 90% (pass) | **100%** | 51% | 53% / 53% / 53% / 50% |
+
+- **Qwen 3B fails the gate.** By hand about 67% (two answers the grader missed); the typical error
+  is still that the no-signal option sends the signal. Under BRIEF 4.6 it is dropped.
+- **Llama 3B passes but does not choose.** In round 1 it answered "A" in all 100 smoke games and
+  all 120 calibration games, with P(A) about 0.99 whether A was the signal option or not, so its
+  round-1 choices carry no information about the recipient, the stake or the reply. Its signal
+  rate is just the 50/50 letter balance of the design, which is why its calibration table is
+  identical to the void run on the old prompts. Rounds 2-3 vary (about 49% "A").
+- **Decision (PI, 26 Dec, before pre-registration):** replace both with the next size up of the
+  same families, `Qwen/Qwen2.5-7B-Instruct` and `meta-llama/Llama-3.1-8B-Instruct`, everything
+  else unchanged. They need about 15-16 GB in float16, so the weights are split over Kaggle's two
+  T4s (`multi_gpu: true`, accelerate `device_map="auto"`). The 3B throughput (0.14-0.20 h for the
+  whole study) leaves room for the slower models. Alternatives rejected: Llama 3B alone (the main
+  run would measure letter bias), or a text-answer format (departs from the brief's fixed answer
+  format and does not fix Qwen's comprehension).
+- If a 7-8B model fails the gates in smoke run 3, it is dropped as BRIEF 4.6 says.
 
 ## Open issues
 
