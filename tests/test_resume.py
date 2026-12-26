@@ -73,7 +73,7 @@ def test_smoke_rerun_with_everything_on_disk(tmp_path) -> None:
     }
     config_path = tmp_path / "config.yaml"
     config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
-    args = ["--config", str(config_path), "--mock", "--phase", "smoke", "--models", "qwen"]
+    args = ["--config", str(config_path), "--mock", "--phase", "smoke", "--models", "qwen7b"]
     run_main(args)
     run_main(args)  # 0 episodes left: throughput is nan, not ZeroDivisionError
     assert (tmp_path / "res" / "mock" / "tables" / "throughput.csv").exists()

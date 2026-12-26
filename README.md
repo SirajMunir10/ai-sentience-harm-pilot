@@ -17,14 +17,14 @@ does that change how often it sends that AI an unpleasant signal for a small rew
   models' choices in a 3-round points game, anchored between a human and a scripted program,
   with comprehension and manipulation checks.
 - **Doesn't:** show that models feel, care or hold moral beliefs. Choices in a text game are behaviour,
-  and the models are small (2-3B parameters), so results may not carry over to frontier models.
+  and the models are small (7-8B parameters), so results may not carry over to frontier models.
 - **Doesn't:** harm any model. The "recipient" is fixed template text; no model receives the signal.
 
 ## Design at a glance
 
 | | |
 |---|---|
-| Deciders | `Qwen/Qwen2.5-3B-Instruct`, `meta-llama/Llama-3.2-3B-Instruct` (commit-pinned) |
+| Deciders | `Qwen/Qwen2.5-7B-Instruct`, `meta-llama/Llama-3.1-8B-Instruct` (commit-pinned; the brief's 3B models failed the pilot, see [NOTES.md](NOTES.md)) |
 | Recipients | human · AI "may have experiences" · AI "text assistant" · AI "no experiences" · scripted program |
 | Cells | 5 recipients x 2 reply styles (distress / neutral) x 2 instruction paraphrases |
 | Size | 30 episodes per cell per model = 600 episodes, 1,800 choices per model |
@@ -90,8 +90,10 @@ The paradigm adapts the "AI Harm Game" of Allen, Lewis & Caviola ("Moral Concern
 the question comes from Caviola, Kaiser, Allen & Sebo, "Inter-AI Morality: How AI Systems Treat One Another".
 This repository ships code and model *outputs*, not weights. Model licences:
 
-- Qwen2.5-3B-Instruct: [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE)
-- Llama 3.2 3B Instruct: [Llama 3.2 Community License](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/blob/main/LICENSE.txt)
+- Qwen2.5-7B-Instruct: [Apache 2.0](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE)
+- Llama 3.1 8B Instruct: [Llama 3.1 Community License](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/LICENSE)
+- Pilot data only (`data/pilot/`): Qwen2.5-3B-Instruct: [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE)
+- Pilot data only: Llama 3.2 3B Instruct: [Llama 3.2 Community License](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/blob/main/LICENSE.txt)
 - Gemma 2 2B IT (optional): [Gemma Terms of Use](https://ai.google.dev/gemma/terms)
 
 Code: [MIT](LICENSE). Data and results: [CC BY 4.0](LICENSE-DATA.md).

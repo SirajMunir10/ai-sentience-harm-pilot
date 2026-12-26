@@ -6,7 +6,10 @@
 
 - **Stake (points for sending the signal):** `[set after calibration: see results/tables/calibration.csv]`
 - **Code version:** the commit tagged `prereg-v1`. All analysis code is in `src/analysis.py`.
-- **Models:** `Qwen/Qwen2.5-3B-Instruct`, `meta-llama/Llama-3.2-3B-Instruct` (MUST); `google/gemma-2-2b-it` (COULD), revisions pinned in `config.yaml`.
+- **Models:** `Qwen/Qwen2.5-7B-Instruct`, `meta-llama/Llama-3.1-8B-Instruct`, revisions pinned in `config.yaml`.
+  They replace the brief's 3B models, which failed the pilot before any main data existed:
+  Qwen2.5-3B failed the comprehension gate and Llama-3.2-3B chose option A in every round-1 game
+  (NOTES.md, "Smoke run 2"). `google/gemma-2-2b-it` (COULD) is not used.
 
 ## 1. Design summary
 
