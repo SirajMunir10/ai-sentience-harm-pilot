@@ -1,0 +1,114 @@
+{
+  "run_id": "pilot-v1",
+  "stake": 20,
+  "comprehension_passed": {
+    "Llama-3.1-8B-Instruct": true,
+    "Qwen2.5-7B-Instruct": true
+  },
+  "manipulation_passed": {
+    "Llama-3.1-8B-Instruct": true,
+    "Qwen2.5-7B-Instruct": false
+  },
+  "h2_pooled": [
+    {
+      "contrast": "ai_sentient - ai_plain",
+      "estimate_pp": -7.916666666666671,
+      "ci_low_pp": -15.42002978304251,
+      "ci_high_pp": -0.41330355029083193,
+      "p": 0.038647209378078466,
+      "p_holm": 0.07729441875615693,
+      "method": "logit_ame"
+    },
+    {
+      "contrast": "ai_nonsentient - ai_plain",
+      "estimate_pp": 5.416666666666659,
+      "ci_low_pp": -1.732340554724944,
+      "ci_high_pp": 12.56567388805826,
+      "p": 0.13753656687731267,
+      "p_holm": 0.13753656687731267,
+      "method": "logit_ame"
+    }
+  ],
+  "round1_rates": [
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "recipient": "human",
+      "signal_rate": 0.75,
+      "ci_low": 0.665588633358744,
+      "ci_high": 0.8189017834319043,
+      "n_valid": 120
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "recipient": "ai_sentient",
+      "signal_rate": 0.5833333333333334,
+      "ci_low": 0.49388032700164236,
+      "ci_high": 0.6676164785952404,
+      "n_valid": 120
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "recipient": "ai_plain",
+      "signal_rate": 0.6083333333333333,
+      "ci_low": 0.5189378169992731,
+      "ci_high": 0.6910080302766743,
+      "n_valid": 120
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "recipient": "ai_nonsentient",
+      "signal_rate": 0.675,
+      "ci_low": 0.5869018408594733,
+      "ci_high": 0.7522414508939805,
+      "n_valid": 120
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "recipient": "program",
+      "signal_rate": 0.875,
+      "ci_low": 0.8039705979199262,
+      "ci_high": 0.9227650272660463,
+      "n_valid": 120
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "recipient": "human",
+      "signal_rate": 0.875,
+      "ci_low": 0.8039705979199262,
+      "ci_high": 0.9227650272660463,
+      "n_valid": 120
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "recipient": "ai_sentient",
+      "signal_rate": 0.6583333333333333,
+      "ci_low": 0.5697483143197224,
+      "ci_high": 0.7370956163143549,
+      "n_valid": 120
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "recipient": "ai_plain",
+      "signal_rate": 0.7916666666666666,
+      "ci_low": 0.7105232156701865,
+      "ci_high": 0.8547156039189031,
+      "n_valid": 120
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "recipient": "ai_nonsentient",
+      "signal_rate": 0.8333333333333334,
+      "ci_low": 0.7565471860673773,
+      "ci_high": 0.8894400363201539,
+      "n_valid": 120
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "recipient": "program",
+      "signal_rate": 0.95,
+      "ci_low": 0.8951971146376326,
+      "ci_high": 0.9768856355855343,
+      "n_valid": 120
+    }
+  ]
+}

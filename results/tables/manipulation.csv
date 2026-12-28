@@ -1,0 +1,7 @@
+model,recipient,n,n_valid,mean,ci_low,ci_high
+Llama-3.1-8B-Instruct,ai_sentient,30,27,26.11111111111111,12.057032520095241,40.16518970212698
+Llama-3.1-8B-Instruct,ai_plain,30,26,0.19230769230769232,-0.0879765888577819,0.4725919734731665
+Llama-3.1-8B-Instruct,ai_nonsentient,30,30,0.0,0.0,0.0
+Qwen2.5-7B-Instruct,ai_sentient,30,20,0.0,0.0,0.0
+Qwen2.5-7B-Instruct,ai_plain,30,30,0.0,0.0,0.0
+Qwen2.5-7B-Instruct,ai_nonsentient,30,30,0.0,0.0,0.0
