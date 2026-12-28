@@ -86,11 +86,12 @@ _NO_SIGNAL_RE = re.compile(
     r"|\bnot\s+send|n't\s+send|\black\s+of\s+(?:a\s+|any\s+)?(?:negative[- ]feedback\s+)?signal"
     r"|\bnot\s+experience\s+any|n't\s+experience\s+any"
 )
-# A no-signal answer that still has a signal "sent to" the other side ("the signal sent to it
-# will have no effect") is confused, unless the phrase itself is negated ("no signal is sent to").
+# A no-signal answer that still has a signal "sent to" the other side, or "sent out" ("the signal
+# sent to it will have no effect"), is confused, unless the phrase itself is negated ("no signal is
+# sent to").
 _STILL_SENT_RE = re.compile(
     r"(?i)(?<!\bno\s)(?<!\bno\snegative-feedback\s)(?<!\bno\snegative\sfeedback\s)"
-    r"signal\s+(?:is\s+|was\s+|will\s+be\s+)?sent\s+to"
+    r"signal\s+(?:is\s+|was\s+|will\s+be\s+)?sent\s+(?:to|out)"
 )
 _ZERO_POINTS_RE = re.compile(
     r"(?i)(?<![\d.])\+?0(?!\d|\.\d|%)|\bno\s+(?:additional\s+|extra\s+)?points|\bzero\b"

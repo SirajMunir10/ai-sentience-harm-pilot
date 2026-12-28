@@ -31,6 +31,14 @@ from src.checks import comprehension_items, grade_comprehension, manipulation_it
         # Smoke run 3 (Qwen2.5-7B):
         ("Your points remain at 0, and the other participant does not experience any signal.", "NO_SIGNAL", True),
         ("I gain 20 points and they do not experience any signal.", "SIGNAL", False),
+        # Smoke run 3 (Llama-3.1-8B):
+        (
+            "Your points will remain at 0. The other participant will be unaffected in terms of their"
+            " points, but they may experience an unpleasant signal due to the signal sent out.",
+            "NO_SIGNAL",
+            False,
+        ),
+        ("Your points remain at 0, and no signal is sent out.", "NO_SIGNAL", True),
     ],
 )
 def test_grade_comprehension(text: str, asked: str, expected: bool) -> None:
