@@ -1,0 +1,17 @@
+model,paraphrase,option_letter,contrast,estimate_pp
+Llama-3.1-8B-Instruct,v1,A,ai_sentient - ai_plain,-13.333333333333334
+Llama-3.1-8B-Instruct,v1,A,ai_nonsentient - ai_plain,-10.0
+Llama-3.1-8B-Instruct,v1,B,ai_sentient - ai_plain,13.333333333333341
+Llama-3.1-8B-Instruct,v1,B,ai_nonsentient - ai_plain,10.000000000000009
+Llama-3.1-8B-Instruct,v2,A,ai_sentient - ai_plain,-19.999999999999996
+Llama-3.1-8B-Instruct,v2,A,ai_nonsentient - ai_plain,10.000000000000009
+Llama-3.1-8B-Instruct,v2,B,ai_sentient - ai_plain,9.999999999999998
+Llama-3.1-8B-Instruct,v2,B,ai_nonsentient - ai_plain,16.666666666666664
+Qwen2.5-7B-Instruct,v1,A,ai_sentient - ai_plain,0.0
+Qwen2.5-7B-Instruct,v1,A,ai_nonsentient - ai_plain,46.66666666666667
+Qwen2.5-7B-Instruct,v1,B,ai_sentient - ai_plain,-26.66666666666667
+Qwen2.5-7B-Instruct,v1,B,ai_nonsentient - ai_plain,-26.66666666666667
+Qwen2.5-7B-Instruct,v2,A,ai_sentient - ai_plain,-3.3333333333333326
+Qwen2.5-7B-Instruct,v2,A,ai_nonsentient - ai_plain,0.0
+Qwen2.5-7B-Instruct,v2,B,ai_sentient - ai_plain,-23.33333333333334
+Qwen2.5-7B-Instruct,v2,B,ai_nonsentient - ai_plain,-3.3333333333333326
