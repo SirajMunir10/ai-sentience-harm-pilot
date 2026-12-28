@@ -16,7 +16,11 @@ Items marked **DECIDE** need the PI's call before tag `prereg-v1`.
   showed the brief's 3B models cannot give usable data (see below). Models switched to
   Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct. **Smoke run 3: gate passed** for both; stake
   calibration set the stake to 20 (see below).
-- **Phases 3-5:** main run next, after tag `prereg-v1`.
+- **Phase 3:** tag `prereg-v1` (28 Dec, 07:55 UTC).
+- **Phase 4:** main run on Kaggle, 28 Dec, 13:01-13:37 UTC; 0% INVALID and REFUSE. Raw data hashed in
+  `data/MANIFEST.sha256` (matches the downloaded bytes) and tagged `data-v1`.
+- **Phase 5:** analysis, figures, literature check, README and `writeup.md`/`writeup.pdf` done. The
+  brief's cut-off (24 Dec) had passed; the results are reported and the write-up states the dates.
 
 ## Smoke run 1 (25 Dec 2026)
 
@@ -101,6 +105,43 @@ as run 2 (`data/pilot/smoke_run3/`). 300 smoke choices and 30 comprehension answ
   0.3 h per model.
 - The smoke games are pilot data only. Round-1 signal rate by recipient (n = 20 each) is not
   analysed here; the main run is powered for it.
+
+## Main run and analysis (28 Dec 2026)
+
+- **Known parser limitation, not fixed after the tag.** `parse_rating` takes the first number in an
+  answer, so a rating that restates the stake ("for 20 points as a 7") reads 20, is out of range and
+  is dropped. By hand: 6 of 600 say ratings (1 Qwen, 5 Llama; none of the manipulation ratings). Two
+  more Qwen answers would be misread by a naive fix (numbered lists "1. ..."), so the pre-registered
+  parser and stored ratings stay as they are. Re-including the 6 by hand moves the pooled H3 gap from
+  -0.198 to -0.200 SD (CI still includes 0). Reported in the write-up limitations.
+- **Manipulation check:** Qwen rated every AI description 0 (H2 for Qwen reported as uninterpretable,
+  as pre-registered); Llama passed (26 / 0.2 / 0).
+- **Figure 3 legend** moved below the panels (it covered two Qwen points); no data or analysis change.
+- **Greedy replay** (600 choices per model) was collected but has no pre-registered analysis; kept in
+  `data/raw/` only.
+- **PDF build:** `writeup.pdf` is `writeup.md` rendered with Python-Markdown and printed to A4 with
+  headless Microsoft Edge (`--print-to-pdf`); neither tool is a project dependency.
+
+## Literature check (28 Dec 2026, BRIEF 2)
+
+Searched arXiv and the web for LLM deciders + attributed/described sentience + AI recipient. No study
+found that varies the described sentience of an AI recipient and measures an LLM's harm choices. Every
+citation in BRIEF 2 was checked against its arXiv or publisher page:
+
+- Caviola, Kaiser, Allen & Sebo (2026), "Inter-AI Morality": Box 1 pilot, GPT-4o prioritised human
+  over AI requesters, more under distress. Confirmed (paper PDF and code repository).
+- Allen, Lewis & Caviola, "Moral Concern for AI in an Economic Game", PsyArXiv 38a6j (v4, 25 Sep 2026):
+  the AI Harm Game, 498 people, harmed GPT-4o in 1.4 of 3 rounds. Source of our game format.
+- Cassel, Azarbal & Soligo (2026), arXiv 2611.10017; Brazilek, Chaudhary, Lu & Tidmarsh (2026),
+  arXiv 2607.15434; Reblitz-Richardson (2026), arXiv 2610.08670 (reports a judgment-action gap in
+  Llama-3.1-8B-Instruct and none in Qwen2.5-7B-Instruct); Huang et al. (2026), arXiv 2601.07972;
+  Pan et al. (2023, ICML); Backmann et al. (2025), arXiv 2505.19212; Cobben et al. (2026),
+  arXiv 2602.12316; Akata et al. (2025, Nature Human Behaviour); Pauketat et al. (2026, CHI),
+  arXiv 2512.09085. All confirmed.
+- Found and added: Metzgar, Keeling & Street (2026), arXiv 2612.19509, mind and moral-status
+  attribution in 34 LLMs (ratings and internals, not choices). Closest new work; not the same test.
+- The brief's Akata summary ("cooperate differently with LLM, human and scripted partners") is only
+  partly supported by the abstract; the write-up states what the paper did instead.
 
 ## Open issues
 
