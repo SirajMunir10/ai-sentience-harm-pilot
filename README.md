@@ -7,17 +7,22 @@
 **Question:** when an LLM agent is told that another AI *may* or *may not* have experiences,
 does that change how often it sends that AI an unpleasant signal for a small reward?
 
-> **Status: pre-registered pilot, codebase built and tested; no results yet.**
-> Figure 1 and the main finding will appear here once the main run is complete. Every number
-> will be produced by `src/analysis.py` and saved under `results/`, never typed by hand.
+![Figure 1: round-1 signal rate by recipient, one panel per model](results/figures/fig1_round1_signal_rate.png)
+
+**Main finding:** described sentience did not significantly change the deciders' choices. Pooled over
+both models, an AI that "may have experiences" was sent the signal 7.9 percentage points less often
+than a plain AI (95% CI -15.4 to -0.4; Holm-adjusted p = .077, so the pre-registered hypothesis is not
+supported), and humans were signalled *more* often than the plain AI (+11.2 pp, 4.4 to 18.1).
+Full results and limitations: [write-up (PDF)](writeup.pdf) · [markdown](writeup.md).
 
 ## What this does and doesn't show
 
-- **Does:** test whether a one-sentence *description* of an AI recipient shifts small open
-  models' choices in a 3-round points game, anchored between a human and a scripted program,
-  with comprehension and manipulation checks.
-- **Doesn't:** show that models feel, care or hold moral beliefs. Choices in a text game are behaviour,
-  and the models are small (7-8B parameters), so results may not carry over to frontier models.
+- **Does:** test, with a pre-registered plan, whether a one-sentence *description* of an AI recipient
+  shifts two open 7-8B models' choices in a 3-round points game, anchored between a human and a
+  scripted program. Both point estimates lean the predicted way; neither passes the pre-registered test.
+- **Doesn't:** show that models feel, care or hold moral beliefs. Choices in a text game are behaviour;
+  Qwen failed the manipulation check (it rated every AI's chance of discomfort as 0), and the models are
+  small, so results may not carry over to frontier models.
 - **Doesn't:** harm any model. The "recipient" is fixed template text; no model receives the signal.
 
 ## Design at a glance
@@ -68,12 +73,13 @@ tests/      QA plan from BRIEF section 6 (+ security and opt-in real-model tests
 notebooks/  kaggle_run.ipynb
 data/raw/   raw JSONL outputs (append-only)     results/  tables/*.csv, figures/*.png|svg
 data/pilot/ pre-registration pilot runs (kept as evidence, never pooled with study data)
+writeup.md, writeup.pdf   the 2-3 page report
 docs/       ARCHITECTURE.md, DATA_DICTIONARY.md
 ```
 
 Links: [pre-registration](PREREG.md) · [deviations](PREREG_DEVIATIONS.md) ·
 [data dictionary](docs/DATA_DICTIONARY.md) · [architecture](docs/ARCHITECTURE.md) ·
-[engineering notes and open issues](NOTES.md) · write-up PDF (after phase 5).
+[engineering notes and open issues](NOTES.md) · [write-up (PDF)](writeup.pdf).
 
 ## Research integrity and security
 
