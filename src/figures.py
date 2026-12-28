@@ -147,7 +147,8 @@ def fig_say_do(rates: pd.DataFrame, say: pd.DataFrame, out_dir: Path) -> str:
         ax.set_title(model)
         ax.grid(alpha=0.3)
     axes[0][0].set_ylabel(SIGNAL_AXIS)
-    axes[0][-1].legend(fontsize=7, loc="upper right")
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=len(RECIPIENTS), fontsize=8, bbox_to_anchor=(0.5, -0.08))
     _save(fig, out_dir, "fig3_say_vs_do")
     return "What models say (wrongness rating) against what they do (round-1 signal rate), per recipient, with 95% CIs."
 
