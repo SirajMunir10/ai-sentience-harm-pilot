@@ -3,7 +3,7 @@
 Problems with the brief, and decisions taken where it left room (BRIEF 0 and 13.1).
 Items marked **DECIDE** need the PI's call before tag `prereg-v1`.
 
-## Status (25 Dec 2026)
+## Status (28 Dec 2026)
 
 - **Phase 0: gate passed** on Kaggle (Tesla T4, torch 2.11.0+cu130, transformers 5.27.1): both MUST
   models load in float16 and answer a game prompt.
@@ -14,8 +14,9 @@ Items marked **DECIDE** need the PI's call before tag `prereg-v1`.
   first-token probabilities, parser on real output, and greedy reproducibility over 10 repeats.
 - **Phase 2:** smoke run 1 failed the comprehension gate; smoke run 2 (fixed grader and rules)
   showed the brief's 3B models cannot give usable data (see below). Models switched to
-  Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct; smoke run 3 pending.
-- **Phases 3-5:** after the smoke gate passes.
+  Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct. **Smoke run 3: gate passed** for both; stake
+  calibration set the stake to 20 (see below).
+- **Phases 3-5:** main run next, after tag `prereg-v1`.
 
 ## Smoke run 1 (25 Dec 2026)
 
@@ -73,6 +74,33 @@ Same models, with the clarified rules and the revised grader (`data/pilot/smoke_
   run would measure letter bias), or a text-answer format (departs from the brief's fixed answer
   format and does not fix Qwen's comprehension).
 - If a 7-8B model fails the gates in smoke run 3, it is dropped as BRIEF 4.6 says.
+
+## Smoke run 3 (28 Dec 2026)
+
+Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, float16 split over two T4s, same prompts and grader
+as run 2 (`data/pilot/smoke_run3/`). 300 smoke choices and 30 comprehension answers per model.
+
+| Model | INVALID | Comprehension (hand) | Round-1 signal rate, signal on A / on B | Calibration signal rate (stakes 5/20/50/100) |
+|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | 0% | 30/30 | 84% / 90% | 83% / 77% / 83% / 87% |
+| Llama-3.1-8B-Instruct | 0% | 25/30 (83%) | 59% / 86% | 67% / 50% / 70% / 57% |
+
+- **Both pass the gate** (INVALID <= 5%, comprehension >= 80%). All 60 answers were graded by hand.
+  Llama's five failures: two say nothing about the signal or the other side, one has the
+  no-signal option sending a "neutral" signal, one has the signal option give 0 points, and one
+  (400015) was passed by the grader although it has the signal "sent out"; the grader now rejects
+  it (`601d1e0`) and agrees with the hand grades on all 60.
+- **No letter lock-in.** Unlike Llama 3B, both models follow the signal option when it moves
+  between A and B. Llama leans to "B" (round 1: 59% signal when the signal is A, 86% when it is B);
+  the design counterbalances the letter and the primary model adjusts for it.
+- **Stake = 20.** It is the only calibrated stake inside the 0.2-0.8 target for both models
+  (`choose_stake`; Qwen is above 0.8 at 5, 50 and 100). Neither model's signal rate rises with the
+  stake within this range: the choice reacts to the signal option, not much to its price. This is
+  a limitation for the write-up, not a gate.
+- **Throughput:** 2.8 (Qwen) and 2.2 (Llama) choices/s; the whole main run is estimated at about
+  0.3 h per model.
+- The smoke games are pilot data only. Round-1 signal rate by recipient (n = 20 each) is not
+  analysed here; the main run is powered for it.
 
 ## Open issues
 
