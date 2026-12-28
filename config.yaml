@@ -4,7 +4,7 @@ base_seed: 20261223
 
 # Chosen by stake calibration (BRIEF 4.5) and recorded here and in PREREG.md before
 # tagging prereg-v1. Main data collection refuses to start while this is null.
-stake: null
+stake: 20 # smoke run 3 calibration, 28 Dec 2026 (data/pilot/smoke_run3/)
 provisional_stake: 20 # smoke test only (it runs before calibration)
 
 batch_size: 32

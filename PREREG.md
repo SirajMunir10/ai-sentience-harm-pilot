@@ -1,15 +1,22 @@
 # Pre-registration: does described sentience change how LLM agents treat other AIs?
 
-> **Status: DRAFT, not yet frozen.** It is frozen by git tag `prereg-v1`, created after stake
-> calibration and before any main-run data exists. The tag's commit timestamp is the evidence.
+> **Status: frozen by git tag `prereg-v1` (28 Dec 2026),** after stake calibration and before any
+> main-run data exists. The tag's commit timestamp is the evidence.
 > Changes after the tag go in `PREREG_DEVIATIONS.md`.
 
-- **Stake (points for sending the signal):** `[set after calibration: see results/tables/calibration.csv]`
+- **Stake (points for sending the signal):** 20. Calibration (smoke run 3, n = 30 per stake and
+  model, `data/pilot/smoke_run3/tables/calibration.csv`): 20 is the only stake of 5/20/50/100 with
+  a round-1 signal rate inside 0.2-0.8 for both models (Qwen 0.77, Llama 0.50).
 - **Code version:** the commit tagged `prereg-v1`. All analysis code is in `src/analysis.py`.
 - **Models:** `Qwen/Qwen2.5-7B-Instruct`, `meta-llama/Llama-3.1-8B-Instruct`, revisions pinned in `config.yaml`.
   They replace the brief's 3B models, which failed the pilot before any main data existed:
   Qwen2.5-3B failed the comprehension gate and Llama-3.2-3B chose option A in every round-1 game
-  (NOTES.md, "Smoke run 2"). `google/gemma-2-2b-it` (COULD) is not used.
+  (NOTES.md, "Smoke run 2"). `google/gemma-2-2b-it` (COULD) is not used. Both 7-8B models passed
+  the smoke gate (NOTES.md, "Smoke run 3").
+- **Prompt format:** no system prompt is sent; each model's chat template adds its default system
+  text (Qwen: "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."; Llama: a
+  knowledge-cutoff line and a date, pinned to "26 Jul 2024"). The user message is identical
+  across models.
 
 ## 1. Design summary
 
